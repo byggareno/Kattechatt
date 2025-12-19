@@ -1,0 +1,14 @@
+Json databas 
+Method Post
+Render function
+Inloggning med sessions och olika användare
+dotenv med env variabler
+
+Sync?
+Auth
+Public Folder
+
+Visual feedback när man skapar konto och loggar in
+Hemsidan ser annorlunda ut när man är inloggad t.ex. logout button istället för Register och Login
+Privata rooms 
+See sitt eget och andras id samt kunna söka mellan användare

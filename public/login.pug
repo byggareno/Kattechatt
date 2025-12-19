@@ -1,0 +1,15 @@
+extends template.pug 
+block mainC 
+    form(action="/loginProcess", method="post" class="formGtc") 
+        div(class="error")
+            p(id="error") #{error}        
+        div(class="centerItemDiv")
+            input(type="email" name="email" id="" placeholder="EMAIL")
+        div(class="centerItemDiv")
+            input(type="password" name="password" id="" placeholder="PASSWORD")
+        div(class="centerItemDiv")        
+            input(type="submit" value="LOGIN")
+
+block footerC 
+    script(src="client.js" defer) 
+

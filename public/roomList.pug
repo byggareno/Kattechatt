@@ -1,0 +1,32 @@
+extends template.pug 
+block mainC 
+    div(class="aboveRoomList")
+        if error
+            div(class="error") 
+                p #{error}
+        if username
+            a(href="/createRoom")
+                h2 Create new room 
+        else 
+            h2 Log in to create room
+        form(action="/roomList", method="get")
+            input(type="text" name="search" placeholder="Search for name or id") 
+        if search 
+            a(href="/roomList" class="search")
+                h3 clear search
+                h3 "#{search}"
+
+
+
+    div(class="outerDiv")
+        for i in RList 
+            div(class="innerDiv")
+                h2 #{i.title}
+                h3 #{i.posts + " posts"}
+                p  #{i.timeSince + " since last message"}
+                a(href="/room/" + i.id class="roomNameLink") 
+                    h2 Enter
+
+
+block footerC 
+    h3 This is footer

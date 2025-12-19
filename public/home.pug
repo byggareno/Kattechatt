@@ -1,0 +1,51 @@
+extends template.pug 
+block mainC 
+    if userId
+        h3 Your user id: #{userId}
+    br
+
+    p(class="hidden" id="showListAtStart") #{showListAtStart}
+
+    button(id="userListToggle")
+        h2 show user list
+
+    div(class="hidden" id="userListDiv")
+        h2 Search between users
+        //div(class="searchBar" contenteditable="true")
+
+        form(action="/", method="get")
+            input(type="text" placeholder="Search" name="search")
+        if search 
+            a(href="/")
+                h2 Clear Search 
+
+        div(class="outerDiv")
+            for i in users
+                div(class="innerDiv itemList")
+                    a(href="/profile/"+i.id class="roomNameLink") 
+                        div(class="emptyBox")
+                        h2 #{i.username}
+                        if i.profilePic
+                            div(class="profilePicSmall")
+                                img(src="/profilePic/"+i.id+".png", alt="" style=("transform: translate("+i.profilePicOffset[0]/20+"vh) translateY("+i.profilePicOffset[1]/8+"vh);   zoom: "+i.profilePicOffset[2]/20/6+";"))
+                        else 
+                            div(class="profilePicSmall")
+                                img(src="/profilePic/default.webp", alt="" style=("transform: translate("+(0)+"vh) translateY("+(-10/8)+"vh);   zoom: "+(40/20/6)+";"))
+                    h3 Id: #{i.id}
+                    if permission > 0
+                        h3 Email: #{i.email}
+                        h3 TimeCreated : #{i.timeCreated}
+                        h3 bio : #{i.bio}
+                        h3 friendList :  #{i.friendList}
+                        if i.profilePic
+                            h3 profilePicOffset : #{i.profilePicOffset}
+                        h3 permission : #{i.permission}
+                        a(href="/deleteUser/" + i.id) 
+                            h2 Delete User
+
+
+block footerC 
+    h3 This is footer
+
+block scriptC 
+    script(src="/home.js" defer) 

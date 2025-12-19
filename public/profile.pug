@@ -1,0 +1,63 @@
+extends template.pug 
+block mainC 
+    div(class="centerItemDiv")
+        div(class="error")
+            p #{error}
+        br
+        if userId == pageId
+            div(class="button" id="editProfile")
+                h3(id="editProfileh3") Edit Profile
+        form(action="/profile/" + pageId, method="post") 
+            input(type="text", id="inputName" placeholder="New Name" name="nameChange" class="hidden")
+            input(type="text", id="inputBio" placeholder="New Bio" name="bioChange" class="hidden")
+            input(type="submit", value="Save Name and Bio", id="saveButton" class="hidden")
+        if userId == pageId  
+            br
+        form(action="/profilePicture/" + pageId, class="profileForm", enctype="multipart/form-data",  method="post")
+            input(type="file" name="profilePicture" id="fileUpload" class="hidden" enctype="multipart/form-data") 
+            input(type="submit", value="Save Image", id="saveProfilePic", class="hidden")
+        
+        form(action="/profilePictureOffset/" + pageId, class="profileForm",  method="post")
+            h3(class="HiddenToggleInput hidden", id="XOffset") X Offset: #{profileXOffset}
+            input(type="range", id="XOffsetSlider", max=100,min=-100, value=profileXOffset, name="XOffset", class="HiddenToggleInput hidden offsetSlider")
+            h3(class="HiddenToggleInput hidden", id="YOffset") Y Offset: #{profileYOffset}
+            input(type="range", id="YOffsetSlider", max=100,min=-100, value=profileYOffset, name="YOffset", class="HiddenToggleInput hidden offsetSlider")
+            h3(class="HiddenToggleInput hidden", id="ZOffset") Z Offset: #{profileZOffset}                
+            input(type="range", id="ZOffsetSlider", max=200,min=1, value=profileZOffset, name="ZOffset", class="HiddenToggleInput hidden offsetSlider")
+            input(type="submit", value="Save Image Offsets", class="HiddenToggleInput hidden saveButton")
+                
+
+        div(class="profile")
+            div(class="profilePicLarge")
+                img(id="mainProfilePic", src="/profilePic/" + userProfilePic, alt="" style=("transform: translate("+profileXOffset/20+"vh) translateY("+profileYOffset/8+"vh);   zoom: "+profileZOffset/20+";"))            
+            div(class="info")
+                h3(id="profileBio" class="noClass") #{bio}
+                br
+                h3 Created #{createdDate} ago
+                br
+                div(class="friendsList")
+                    div(class="addFriendDiv")
+                        form(action="/addFriendProcess", method="post") 
+                            input(type="text" name="idToAdd" id="" placeholder="Id#xxxx")
+                            input(type="text" name="idOfRoom" value=pageId class="hidden")
+                            if pageId == userId
+                                input(type="submit" value="Add")
+                    div(class="actuallFriendList")
+                        for i in friendList 
+                            div(class="friendDiv")
+                                a(href="/profile/" + i.id) 
+                                    h3 #{i.username}
+                div(class="postList")
+                    div(class="outerDiv")
+                        for i in posts
+                            div(class="innerDiv")
+                                h3 #{i.room}
+                                a(href="/room/" + i.id + "#" + i.writer class="roomNameLink") 
+                                    h3 #{i.text}
+                                h3 #{i.timeSince}
+
+block footerC 
+    h3 This is footer
+
+block scriptC 
+    script(src="/profile.js" defer) 

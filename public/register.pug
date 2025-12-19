@@ -1,0 +1,18 @@
+extends template.pug 
+block mainC 
+    form(action="/registerProcess", method="post" class="formGtc") 
+        div(class="error")
+            p(id="error") #{error}  
+        div(class="centerItemDiv")
+            input(type="text" name="username" placeholder="USERNAME")
+        div(class="centerItemDiv")
+            input(type="email" name="email" placeholder="EMAIL")
+        div(class="centerItemDiv")
+            input(type="password" name="password" placeholder="PASSWORD")
+        div(class="centerItemDiv")
+            input(type="password" name="passwordCheck" placeholder="SAME PASSWORD")
+        div(class="centerItemDiv")        
+            input(type="submit" value="Register")
+
+block footerC 
+

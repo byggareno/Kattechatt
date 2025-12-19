@@ -1,0 +1,26 @@
+extends template.pug 
+block mainC 
+    div(class="createPost")
+        h1 Add to the conversation
+        div(class="error")
+            p(id="error") #{error}
+        form(action="/room/"+id method="post")
+            input(type="text" name="text" placeholder="Text")
+            input(type="submit" value="comment")
+
+    div(class="outerDiv")
+        for i in posts
+            div(class="innerDiv")
+                a(href="/profile/"+i.writer class="roomNameLink") 
+                    h2 #{i.writerUsername}
+                    if i.profilePic
+                        div(class="profilePicSmall")
+                            img(src= i.profilePic, alt="" style=("transform: translate("+i.profileXOffset/20+"vh) translateY("+i.profileYOffset/8+"vh);   zoom: "+i.profileZOffset/20/6+";"))
+                    else 
+                        div(class="profilePicSmall")
+                            img(src="/profilePic/default.webp", alt="" style=("transform: translate("+(0)+"vh) translateY("+(-10/8)+"vh);   zoom: "+(40/20/6)+";"))
+                h3 #{i.text}      
+                p #{i.timeSince}
+
+
+block footerC

@@ -1,0 +1,278 @@
+*{
+  margin: 0;
+  text-align: center;
+  text-decoration: none;
+/*   border: 1px solid black;
+ */
+}
+
+:root {
+  --MainYOffset: 0;
+  --MainXOffset: 0;
+  --MainZOffset: 0;
+
+}
+
+#mainProfilePic{
+transform: translate(var(--MainXOffset)) translateY(var(--MainYOffset)) !important;   zoom: var(--MainZOffset) !important;
+}
+
+.profile{
+  place-items: center;
+}
+
+.editing{
+/*   color: rgb(221, 82, 82);
+ */  text-decoration:underline;
+ text-decoration-color: red;
+}
+
+#fileUpload{
+  align-self: center;
+  place-self: center;
+  margin-top: 0.6vh;
+  text-align: center;
+}
+
+.saveButton{
+  background-color: rgb(4, 170, 31);
+  border: 0.5px solid rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
+  border-radius: 2rem;
+  margin-top: 0.4vh;
+  height: 3vh;
+  width: 50vw;
+  max-width: 100%;
+  text-align: center;
+  cursor: pointer;
+}
+
+#saveProfilePic{
+    background-color: rgb(4, 170, 31);
+  border: 0.5px solid rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
+  border-radius: 2rem;
+  margin-top: 0.4vh;
+  height: 3vh;
+  width: 50vw;
+  text-align: center;
+  cursor: pointer;
+}
+
+.profileForm{
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+#saveButton{
+  background-color: rgb(4, 170, 31);
+  border: 0.5px solid rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
+  border-radius: 2rem;
+  margin-top: 0.4vh;
+  height: 3vh;
+  width: 50vw;
+  max-width: 100%;
+  text-align: center;
+  cursor: pointer;
+}
+
+.profilePicLarge{
+  height: 15vh;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 100%;
+  border: 1px solid black;
+}
+
+.profilePicLarge img{
+  max-width: 10vh;
+}
+
+.profilePicSmall{
+  height: 2.5vh;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 100%;
+  border: 1px solid black;
+}
+
+.profilePicSmall img{
+  max-width: 10vh;
+}
+
+.roomNameLink{
+  place-self: center;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+}
+
+.roomNameLink h2{
+  flex: center;
+}
+
+img{
+  display: block;
+}
+
+
+
+.friendsList{
+  width: 60vw;
+  min-height: 4vh;
+  background-color: rgb(223, 223, 223);
+  border: 1px solid black;
+}
+
+
+.actuallFriendList{
+  min-height: 15vh;
+}
+.actuallFriendList a h3{
+  text-align: left;
+  padding: 3%;
+}
+
+.button{
+  background-color: rgb(223, 223, 223);
+  border: 0.5px solid black;
+  border-radius: 0.4rem;
+  height: 5vh;
+  width: 50vw;
+  text-align: center;
+  cursor: pointer;
+  
+}
+.button h3{
+  padding: 1.2vh;
+}
+
+.error p{
+  margin: 0;
+  padding: 0%;
+  color: rgb(226, 106, 106);
+}
+
+.hidden{
+  display: none !important;
+}
+
+.centerItemDiv{
+  place-items: center;
+  padding: 0;
+}
+
+.formGtc{
+  padding: 1%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.formGtc input{
+  max-width: 80%;
+  min-width: 45%;
+}
+
+#navLeft { grid-area: a; }
+#navRight { grid-area: b; }
+#navCenter { grid-area: c; }
+
+.staticNav{
+  position: sticky;
+  background-color: rgb(27, 196, 238);
+}
+
+
+nav{
+  display: flex;
+  justify-content: center;
+}
+
+#navLeft{
+  flex: 1;
+  justify-content: left;
+}
+
+#navRight{
+  flex: 1;
+  justify-content: right;
+}
+
+#navCenter{
+  justify-content: center;
+}
+
+.navLinksDiv{
+  gap: 10px;
+  display: flex;
+}
+
+.navLinkDiv{
+  padding: 1%;
+  font-size: 1.5rem;
+}
+
+nav a{
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+}
+
+
+.navTitle{
+  font-size: 1.5rem;
+  color: white;
+  background-color: rgb(37, 115, 233);
+}
+
+.outerDiv{
+  padding: 2%;
+  display: grid;
+  gap: 8px;
+}
+
+.innerDiv{
+  padding: 1%;
+  border-radius: 1rem;
+  border: 3px solid black;
+}
+
+.searchBar{
+  word-break:keep-all;
+  width: fit-content;
+  padding: 1%;
+  padding-bottom: 0;
+  min-width: 15vw;
+  height: 3vh;
+  border: 1px solid black;
+  border-radius: 0.5rem;
+  place-self: center;
+}
+
+.itemList h3{
+  word-break: break-all;
+}
+
+.aboveRoomList{
+  padding: 1%;
+  gap: 50px;
+}
+.aboveRoomList *{
+  padding: 1%;
+}
+.aboveRoomList .search{
+  padding: 0%;
+
+}
+.aboveRoomList .search a p{
+  color: red;
+  
+}
+
+@media (min-width: 650px){
+
+}

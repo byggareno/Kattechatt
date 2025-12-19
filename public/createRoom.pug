@@ -1,0 +1,19 @@
+extends template.pug 
+block mainC 
+    form(action="/createRoomProcess", method="post" class="formGtc") 
+        div(class="centerItemDiv")
+            input(type="text" name="title" id="" placeholder="TITLE" contenteditable="true")
+        div(class="centerItemDiv")
+            input(type="textarea" name="desc" id="" placeholder="DESCRIPTION")
+        div(class="makePrivate")
+            h3 Make private 
+            div(class="centerItemDiv")
+                input(type="checkbox" name="private" id="makePrivateBox" placeholder="PRIVATE?")
+        div(id="ifPrivate" class="hidden")
+            input(type="text" name="invites" id="" placeholder="ID:S TO BE INVITED")
+        div(class="centerItemDiv")        
+            input(type="submit" value="Create Room")
+
+block footerC 
+    script(src="client.js" defer) 
+
